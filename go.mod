@@ -10,7 +10,7 @@ require (
 	github.com/hashicorp/terraform-plugin-sdk/v2 v2.38.1
 	github.com/hashicorp/terraform-svchost v0.2.0
 	github.com/zclconf/go-cty v1.18.1
-	gitlab.com/infor-cloud/martian-cloud/tharsis/tharsis-api v0.113.1-0.20261204171636-1df4b3100631
+	gitlab.com/infor-cloud/martian-cloud/tharsis/tharsis-api v0.118.0
 	google.golang.org/grpc v1.83.1
 )
 
