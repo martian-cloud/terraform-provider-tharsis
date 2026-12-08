@@ -33,6 +33,10 @@
 
 ### Changed
 
+- `tharsis_workspace_outputs` and `tharsis_workspace_outputs_json` read outputs with
+  `GetCurrentWorkspaceOutputs`, which follows the workspace's output visibility setting and
+  doesn't need view access to the workspace. Sensitive outputs whose values the server withholds
+  are skipped with a warning.
 - `last_updated` now records the last change made by Terraform instead of being refreshed on every
   read, which removes the drift it caused. After an import there is no earlier value, so it is set
   from the update time reported by Tharsis. (#57)
