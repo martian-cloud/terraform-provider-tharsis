@@ -53,6 +53,8 @@ signs:
       - "--detach-sign"
       - "${artifact}"
 release:
+  # Tags with a pre-release suffix, such as -alpha.1, are published as GitHub pre-releases.
+  prerelease: auto
   extra_files:
     - glob: "terraform-registry-manifest.json"
       name_template: "{{ .ProjectName }}_{{ .Version }}_manifest.json"

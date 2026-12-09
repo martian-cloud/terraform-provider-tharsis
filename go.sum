@@ -221,8 +221,8 @@ github.com/zclconf/go-cty v1.18.1 h1:yEGE8M4iIZlyKQURZNb2SnEyZlZHUcBCnx6KF81KuwM
 github.com/zclconf/go-cty v1.18.1/go.mod h1:qpnV6EDNgC1sns/AleL1fvatHw72j+S+nS+MJ+T2CSg=
 github.com/zclconf/go-cty-debug v0.0.0-20240509010212-0d6042c53940 h1:4r45xpDWB6ZMSMNJFMOjqrGHynW3DIBuR2H9j0ug+Mo=
 github.com/zclconf/go-cty-debug v0.0.0-20240509010212-0d6042c53940/go.mod h1:CmBdvvj3nqzfzJ6nTCIwDTPZ56aVGvDrmztiO5g3qrM=
-gitlab.com/infor-cloud/martian-cloud/tharsis/tharsis-api v0.113.0 h1:PJvK6dqlIuqKQDqoivOrzhn/W/hgT585Zenk2DbkxlQ=
-gitlab.com/infor-cloud/martian-cloud/tharsis/tharsis-api v0.113.0/go.mod h1:WV4V3OB/PfQ0INR/vu8q8iTPKdw0I0fqmUH0NuwD7G4=
+gitlab.com/infor-cloud/martian-cloud/tharsis/tharsis-api v0.118.0 h1:1xLiFY7MEZZunX6/9mz6RBG2rkKIPAh/MHbv6vvFlsQ=
+gitlab.com/infor-cloud/martian-cloud/tharsis/tharsis-api v0.118.0/go.mod h1:6azDbeqe/rAj+jzK3ZU0yQKYP/PJuf9yfJuS6VCpuAU=
 go.abhg.dev/goldmark/frontmatter v0.3.0 h1:ZOrMkeyyYzhlbenFNmOXyGFx1dFE8TgBWAgZfs9D5RA=
 go.abhg.dev/goldmark/frontmatter v0.3.0/go.mod h1:W3KXvVveKKxU1FIFZ7fgFFQrlkcolnDcOVmu19cCO9U=
 go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=

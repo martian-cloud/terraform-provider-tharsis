@@ -157,44 +157,34 @@ func (t workspaceOutputsDataSource) Read(ctx context.Context,
 		workspaceID = trn.TypeWorkspace.Build(resolvedPath)
 	}
 
-	workspace, err := t.provider.client.WorkspacesClient.GetWorkspaceByID(ctx,
-		&pb.GetWorkspaceByIDRequest{Id: workspaceID})
+	outputsResp, err := t.provider.client.StateVersionsClient.GetCurrentWorkspaceOutputs(ctx,
+		&pb.GetCurrentWorkspaceOutputsRequest{WorkspaceId: workspaceID})
 	if err != nil {
 		resp.Diagnostics.AddError(
-			"Error retrieving workspace",
-			err.Error(),
-		)
-		return
-	}
-
-	if workspace == nil {
-		resp.Diagnostics.AddError(
-			"Couldn't find workspace",
-			fmt.Sprintf("Workspace '%s' could not be found. Either the workspace doesn't exist or you don't have access.", workspaceID),
+			"Error retrieving workspace outputs",
+			fmt.Sprintf("Failed to read the outputs of workspace '%s'. Either the workspace doesn't exist or you don't have access: %v", workspaceID, err),
 		)
 		return
 	}
 
 	data.Outputs = map[string]string{}
 
-	if workspace.CurrentStateVersionId == "" {
+	if outputsResp.StateVersionId == nil {
 		// Workspace has no state version - return empty outputs
 		data.StateVersionID = types.StringNull()
 	} else {
 		// Workspace has state version - process outputs
-		data.StateVersionID = types.StringValue(workspace.CurrentStateVersionId)
-
-		outputsResp, err := t.provider.client.StateVersionsClient.GetStateVersionOutputs(ctx,
-			&pb.GetStateVersionOutputsRequest{StateVersionId: workspace.CurrentStateVersionId})
-		if err != nil {
-			resp.Diagnostics.AddError(
-				"Error retrieving state version outputs",
-				err.Error(),
-			)
-			return
-		}
+		data.StateVersionID = types.StringValue(*outputsResp.StateVersionId)
 
 		for _, output := range outputsResp.StateVersionOutputs {
+			if output.Sensitive && len(output.Value) == 0 {
+				resp.Diagnostics.AddWarning(
+					fmt.Sprintf("Skipping output %q", output.Name),
+					fmt.Sprintf("Output %q is sensitive and you don't have permission to view its value.", output.Name),
+				)
+				continue
+			}
+
 			if !t.isJSONEncoded {
 				outputType, err := ctyjson.UnmarshalType(output.Type)
 				if err != nil {
@@ -256,12 +246,12 @@ func (t workspaceOutputsDataSource) Read(ctx context.Context,
 	}
 
 	// Add additional attributes
-	data.FullPath = types.StringValue(workspace.FullPath)
-	data.WorkspaceID = types.StringValue(workspace.Metadata.Id)
+	data.FullPath = types.StringValue(outputsResp.WorkspacePath)
+	data.WorkspaceID = types.StringValue(outputsResp.WorkspaceId)
 
 	// Set the computed ID field to the workspace ID
 	if data.ID.IsNull() || data.ID.IsUnknown() {
-		data.ID = types.StringValue(workspace.Metadata.Id)
+		data.ID = types.StringValue(outputsResp.WorkspaceId)
 	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
